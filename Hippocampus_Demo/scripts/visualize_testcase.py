@@ -208,13 +208,18 @@ fig.suptitle(
 
 plt.tight_layout(rect=[0, 0.09, 1, 0.88])
 
+
 # --------------------------------------------------
 # 8. Save result
 # --------------------------------------------------
 
-output_path = (
-    Path.cwd() / f"{case}_test_visualization.png"
-)
+script_dir = Path(__file__).resolve().parent
+results_dir = script_dir.parent / "results"
+
+# Create results directory if it doesn't exist
+results_dir.mkdir(parents=True, exist_ok=True)
+
+output_path = results_dir / f"{case}_test_visualization.png"
 
 plt.savefig(
     output_path,
@@ -223,6 +228,6 @@ plt.savefig(
 )
 
 print("\nVisualization saved to:")
-print(output_path)
+print(output_path.resolve())
 
 plt.show()

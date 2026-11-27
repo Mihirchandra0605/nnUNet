@@ -13,7 +13,7 @@ from matplotlib.lines import Line2D
 # 1. Define paths
 # --------------------------------------------------
 
-case = "hippocampus_204"
+case = "hippocampus_107"
 
 raw_dir = Path(os.environ["nnUNet_raw"]) / "Dataset004_Hippocampus"
 results_dir = Path(os.environ["nnUNet_results"])
@@ -223,7 +223,13 @@ plt.tight_layout(rect=[0, 0.09, 1, 0.90])
 # 7. Save visualization
 # --------------------------------------------------
 
-output_path = Path.cwd() / f"{case}_visualization.png"
+script_dir = Path(__file__).resolve().parent
+results_dir = script_dir.parent / "results"
+
+# Create results directory if it doesn't exist
+results_dir.mkdir(parents=True, exist_ok=True)
+
+output_path = results_dir / f"{case}_visualization.png"
 
 plt.savefig(
     output_path,
@@ -231,6 +237,6 @@ plt.savefig(
     bbox_inches="tight"
 )
 
-print(f"\nVisualization saved to:\n{output_path}")
+print(f"\nVisualization saved to:\n{output_path.resolve()}")
 
 plt.show()
